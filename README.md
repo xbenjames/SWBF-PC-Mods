@@ -107,13 +107,32 @@ Post in the **MOD RELEASES** channel of the Discord with:
 
 A maintainer checks it, uploads it here and adds it to the list. You'll be told when it's live.
 
-### The GitHub way: a pull request
+### The GitHub way: fork this repo
 
-1. Put your zip on a **GitHub release** (in your own repo, or ask for one here). The download link must be on GitHub.
-2. Fork this repo. Add your pictures to `images/<your-mod-id>/` (`1.jpg`, `2.jpg` ...).
-3. Add your entry to `index.json` (the [entry format](#the-entry-in-indexjson) is below). The game's source has a script
-   that checks your zip and writes the entry for you: `python tools/mods/make_mod_entry.py "My Mod.zip" --download <link> ...`
-4. Open a pull request. Once it's merged, your mod is in every player's Browse tab.
+Everything happens on the GitHub website; you don't need git. You need a free GitHub account.
+
+1. **Fork this repo.** Click **Fork** (top right of this page), then **Create fork**. You now have your own copy,
+   `github.com/<you>/SWBF-PC-Mods`.
+2. **Upload your mod zip as a release of your fork.** In your fork: **Releases** (right side) > **Draft a new release**.
+   - Tag: your mod's id and version, for example `mashup-eras-1.0` (click "Create new tag").
+   - Title: your mod's name and version.
+   - Drag your zip into the "Attach binaries" box (up to 2 GB), then **Publish release**.
+   - Right-click the zip's link on the release page > **Copy link**. That's your `download` link.
+3. **Add your pictures.** On your computer, make a folder named after your mod's id (`mashup-eras`) holding your
+   pictures named `1.jpg`, `2.jpg` ... In your fork, open the `images` folder, then **Add file > Upload files**, drag
+   that folder in, and **Commit changes**.
+4. **Add your mod to the list.** In your fork, open `index.json`, click the pencil (Edit), and add your entry inside
+   the `"mods": [ ... ]` brackets (copy the [example below](#the-entry-in-indexjson); put a comma between entries).
+   - `sha256`: in Windows, open PowerShell in the zip's folder and run `Get-FileHash "My Mod.zip"`; copy the Hash.
+   - `size`: right-click the zip > Properties > Size, the number in bytes (not "Size on disk").
+   - `screenshots`: `https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/<your-mod-id>/1.jpg` and
+     so on. Write them with **xbenjames**, not your name: they start working once your mod is merged.
+   - **Commit changes**.
+5. **Open a pull request.** On your fork's main page: **Contribute > Open pull request**. Say in a line what the mod is
+   and which game version you tested. A maintainer checks it and merges it; then it's in every player's Browse tab.
+
+If you have Python and the game's source, `python tools/mods/make_mod_entry.py "My Mod.zip" --download <link> ...` checks
+your zip and writes the entry for you (sha256 and size included).
 
 ### The entry in index.json
 
@@ -129,7 +148,7 @@ A maintainer checks it, uploads it here and adds it to the list. You'll be told 
   "screenshots": [
     "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/mashup-eras/1.jpg"
   ],
-  "download": "https://github.com/xbenjames/SWBF-PC-Mods/releases/download/mashup-eras-1.0/Mashup.Eras.zip",
+  "download": "https://github.com/YourName/SWBF-PC-Mods/releases/download/mashup-eras-1.0/Mashup.Eras.zip",
   "sha256": "the zip's SHA-256 (64 hex characters)",
   "size": 12345678,
   "min_game_version": "0.5.4",
@@ -138,14 +157,16 @@ A maintainer checks it, uploads it here and adds it to the list. You'll be told 
 }
 ```
 
-Downloads and pictures must be `https://` links on GitHub (`github.com`, `raw.githubusercontent.com`,
+The `download` link is your fork's release link
+(`https://github.com/<you>/SWBF-PC-Mods/releases/download/<tag>/<file>.zip`). Downloads and pictures must be `https://` links on GitHub (`github.com`, `raw.githubusercontent.com`,
 `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `user-images.githubusercontent.com`). The
 manager ignores entries with any other link or without a SHA-256.
 
 ## Updating your mod
 
-Keep the same `id`, raise `version`, and share it the same way. In the list, update `version`, `download`, `sha256`,
-`size` and `released`. Players get **Update available** in Browse; updating keeps their on/off choice and order.
+Keep the same `id` and raise `version`. Make a new release on your fork with the new zip, then (in your fork, after
+**Sync fork** so it has the latest list) update your entry's `version`, `download`, `sha256`, `size` and `released` in
+`index.json`, and open a pull request again. Players get **Update available** in Browse; updating keeps their on/off choice and order.
 
 ## Rules
 
