@@ -14,7 +14,9 @@ for every player under **Mods > Browse** and installs with one click.
 ## Installing mods
 
 1. Open the manager: double-click `BattlefrontIII.exe`.
-2. Go to **Mods**. **Browse** shows every released mod. Click one to see its pictures and description, then **Install**.
+2. Go to **Mods**. **Browse** shows every released mod, plus any mod you already have (marked **Installed**).
+   **Featured** puts the most downloaded first; **Recently Added** puts the newest first. Mods marked **✓ Approved** have
+   been checked by the Battlefront III PC team. Click one to see its pictures and description, then **Install**.
 3. Under **Installed**, tick a mod to switch it on, untick it to switch it off. Nothing is deleted when you untick.
 4. Start the game. Changes take effect the next time the game starts.
 

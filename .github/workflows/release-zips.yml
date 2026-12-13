@@ -1,0 +1,43 @@
+# (mb2, 2026-12-13) Mod zips committed by hand as mods/<id>/<id>-<version>.zip become release assets: release
+# "<id>-v<version>" with that zip, the link index.json's "download" uses (the same layout the submission bot makes).
+# Runs when such a zip is pushed to the default branch, or by hand from the Actions tab. A release that is already there
+# is left alone. Release assets are what the Download counts workflow counts.
+name: Release mod zips
+on:
+  push:
+    paths:
+      - "mods/**.zip"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  release:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: mod-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Make the missing releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          for zip in mods/*/*.zip; do
+            id="$(basename "$(dirname "$zip")")"
+            name="$(basename "$zip" .zip)"
+            case "$name" in "$id"-*) ;; *) echo "skip $zip (not named <id>-<version>.zip)"; continue ;; esac
+            ver="${name#"$id"-}"
+            tag="$id-v$ver"
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "$tag: already released"
+              continue
+            fi
+            title="$(python3 -c 'import json,sys; m=[x for x in json.load(open("index.json"))["mods"] if x["id"]==sys.argv[1]]; print((m[0]["name"] if m else sys.argv[1]) + " " + sys.argv[2])' "$id" "$ver")"
+            gh release create "$tag" "$zip" --repo "$GITHUB_REPOSITORY" --title "$title" --notes "Install it from the Battlefront III manager: Mods > Browse." --latest=false
+            echo "$tag: released"
+          done

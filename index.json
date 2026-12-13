@@ -1,4 +1,47 @@
 {
   "format": 1,
-  "mods": []
+  "mods": [
+    {
+      "id": "mashup-eras",
+      "name": "KadeFett's Mashup Eras",
+      "author": "KadeFett",
+      "version": "1.0",
+      "summary": "REPUBLIC VS EMPIRE and REBELS VS CIS in Instant Action.",
+      "description": "Adds REPUBLIC VS EMPIRE and REBELS VS CIS to Instant Action's ERA list: Conquest with one side from each era, on every map that has both eras. Offline (Instant Action) only.",
+      "tags": [
+        "Gameplay"
+      ],
+      "screenshots": [],
+      "download": "https://github.com/xbenjames/SWBF-PC-Mods/releases/download/mashup-eras-v1.0/mashup-eras-1.0.zip",
+      "sha256": "06b2b654b60202d5c8541eba272f934ca54df074eb7ae19d90eb274d8a09378b",
+      "size": 694,
+      "min_game_version": "0.5.4",
+      "released": "2026-12-12T20:45:00Z",
+      "discord": "",
+      "downloads": 0,
+      "approved": true,
+      "submitted_by": "xbenjames"
+    },
+    {
+      "id": "legacy-battlefront-maps",
+      "name": "Legacy Battlefront Maps",
+      "author": "KadeFett",
+      "version": "1.0",
+      "summary": "The Battlefront I and II maps in Instant Action.",
+      "description": "Adds the converted Battlefront I and II maps to Instant Action's map list: Tatooine Dune Sea, Kashyyyk Islands and Docks, Naboo, Bespin, Hoth, Endor, Yavin, Geonosis, Kamino, Rhen Var, Coruscant, Mygeeto, Utapau, Mustafar, Felucia, Polis Massa, Dagobah, Mos Eisley, the Tantive IV, the Death Star and more. Untick it under Mods > Installed to hide them.",
+      "tags": [
+        "Maps"
+      ],
+      "screenshots": [],
+      "download": "https://github.com/xbenjames/SWBF-PC-Mods/releases/download/legacy-battlefront-maps-v1.0/legacy-battlefront-maps-1.0.zip",
+      "sha256": "fcc29436f017e11841284abc80060aedacf1c965116ed2d9af4a8f786c52d462",
+      "size": 823,
+      "min_game_version": "0.5.4",
+      "released": "2026-12-13T17:00:00Z",
+      "discord": "",
+      "downloads": 0,
+      "approved": true,
+      "submitted_by": "xbenjames"
+    }
+  ]
 }
