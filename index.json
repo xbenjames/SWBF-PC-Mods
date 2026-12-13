@@ -11,7 +11,9 @@
       "tags": [
         "Gameplay"
       ],
-      "screenshots": [],
+      "screenshots": [
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/mashup-eras/1.0-1.jpg"
+      ],
       "download": "https://github.com/xbenjames/SWBF-PC-Mods/releases/download/mashup-eras-v1.0/mashup-eras-1.0.zip",
       "sha256": "06b2b654b60202d5c8541eba272f934ca54df074eb7ae19d90eb274d8a09378b",
       "size": 694,
@@ -32,7 +34,9 @@
       "tags": [
         "Maps"
       ],
-      "screenshots": [],
+      "screenshots": [
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/legacy-battlefront-maps/1.0-1.jpg"
+      ],
       "download": "https://github.com/xbenjames/SWBF-PC-Mods/releases/download/legacy-battlefront-maps-v1.0/legacy-battlefront-maps-1.0.zip",
       "sha256": "fcc29436f017e11841284abc80060aedacf1c965116ed2d9af4a8f786c52d462",
       "size": 823,
