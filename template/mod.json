@@ -1,0 +1,8 @@
+{
+  "id": "my-mod",
+  "name": "My Mod",
+  "version": "1.0",
+  "author": "Your name",
+  "description": "What your mod changes, in a few sentences.",
+  "min_game_version": ""
+}

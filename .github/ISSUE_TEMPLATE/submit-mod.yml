@@ -1,0 +1,104 @@
+name: Submit a mod
+description: Add your mod (or a new version of it) to the mod list in the game's manager.
+title: "Mod: "
+labels: ["mod submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and drag your files into the **Files** box. A bot checks your zip within a minute or two and
+        replies below. Once a maintainer approves it, your mod appears in every player's **Mods > Browse** tab.
+
+        Updating a mod you already released? Fill this in again with the **same Mod id** and a higher version.
+  - type: input
+    id: name
+    attributes:
+      label: Mod name
+      description: The name players see. Also its folder name in Addon\.
+      placeholder: KadeFett's Mashup Eras
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: Mod id
+      description: Short, unique, lower case, dashes instead of spaces. Keep it the same for every version.
+      placeholder: mashup-eras
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "1.0"
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: The name to credit. Leave empty to use your GitHub name.
+  - type: input
+    id: summary
+    attributes:
+      label: One-line summary
+      description: Shown on the mod's card in Browse.
+      placeholder: Both eras on every map.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What it changes, anything players should know. Credit anyone whose work you used.
+  - type: dropdown
+    id: tags
+    attributes:
+      label: Type
+      multiple: true
+      options:
+        - Skins
+        - Maps
+        - Sounds
+        - Gameplay
+        - UI
+        - HD textures
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: game_version
+    attributes:
+      label: Game version you tested on
+      placeholder: "0.5.4"
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: |
+        Drag in your mod zip (up to 25 MB) and 1 to 4 pictures (16:9, 1920x1080 or 1280x720, jpg or png, under 2 MB each;
+        the first is the card picture). Wait until each upload finishes before submitting.
+      placeholder: Drag your .zip and pictures here.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Zip link (only if it's over 25 MB)
+      description: A link to the zip on a GitHub release (github.com/.../releases/download/...). Leave empty if you attached it above.
+  - type: input
+    id: discord
+    attributes:
+      label: Discord post (optional)
+      description: Link to your post in MOD RELEASES, if you made one.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: This is my own work, or I have permission to share everything in it.
+          required: true
+        - label: The zip has no programs or scripts (.exe, .dll, .bat, .ps1, .js ...).
+          required: true
+        - label: It doesn't give an unfair advantage online against players without the mod.
+          required: true
