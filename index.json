@@ -46,6 +46,33 @@
       "downloads": 248,
       "approved": true,
       "submitted_by": "xbenjames"
+    },
+    {
+      "id": "graphics-overhaul-clone-armor-white-phase-ii",
+      "name": "Graphics Overhaul - White Phase II",
+      "author": "Shock57",
+      "version": "1.0",
+      "summary": "High-detail white Phase II armor for all five Republic infantry classes.",
+      "description": "Graphics Overhaul - Clone Armor v1.0\nThe first release in a larger graphical overhaul project for Star Wars Battlefront III PC, focused on modernizing the game's visuals while preserving its original gameplay and identity.\n\nThis release replaces the original Republic clone character models with substantially higher-quality Phase II clone armor inspired by the visual fidelity of Star Wars Battlefront II (2017).\n\nFeatures\nHigher-detail character models and textures.\n\nImproved armor geometry, materials and visual fidelity.\n\nUnique armor configurations for all five Republic infantry classes.\n\nClass-specific equipment and functionality preserved.\n\nGeneric Republic campaign clone replacements.\n\nWhite Phase II armor across all ranks and customization selections.\n\nOriginal rank progression and unlock requirements preserved.\n\nNative Mod Manager compatibility.\n\nNo modified executable or external installation scripts required.\n\nCharacter Replacements\nClass | Replacement -- | -- Clone Trooper | Phase II Assault ARC Trooper | Phase II Heavy Commander | Phase II Officer Sniper | Phase II Specialist Jet Trooper | Phase II Aerial\nKnown Limitations\nLegion-specific armor customization is not currently supported due to limitations in the game's shared armor selection system.\n\nAll rank-based armor appearances use white Phase II armor.\n\nReplacing certain game resources may interfere with some official PC-specific fixes.\n\nAdditional graphical improvements and optimizations are planned for future releases.\n\nInstallation\nInstall through the official Battlefront III PC Mod Manager and enable the mod before launching the game.\n\nTested game version: 0.6.1\n\nFuture Development\nThis release represents the first step toward a comprehensive graphical overhaul, with potential future improvements including:\n\nRepublic legion appearances.\n\nSeparatist battle droids.\n\nImperial and Rebel infantry.\n\nVehicles and starfighters.\n\nWeapons and equipment.\n\nPlanetary environments and textures.\n\nCredits\nShock57 — Mod development, asset conversion, integration and testing.\n\nKadeFett — Battlefront III PC recompilation and Mod Manager development.\n\nDICE / Electronic Arts — Original character models and textures.\n\nFree Radical Design — Original Battlefront III development.\n\nLucasfilm / Disney — Star Wars intellectual property.\n\nDisclaimer\nThis is an unofficial, non-commercial fan project. All original intellectual property and assets belong to their respective rights holders. This project is not affiliated with or endorsed by Electronic Arts, DICE, Lucasfilm or Disney.",
+      "tags": [
+        "Skins"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/graphics-overhaul-clone-armor-white-phase-ii/1.0-1.jpg",
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/graphics-overhaul-clone-armor-white-phase-ii/1.0-2.jpg",
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/graphics-overhaul-clone-armor-white-phase-ii/1.0-3.jpg",
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/graphics-overhaul-clone-armor-white-phase-ii/1.0-4.jpg"
+      ],
+      "download": "https://github.com/xbenjames/SWBF-PC-Mods/releases/download/graphics-overhaul-clone-armor-white-phase-ii-v1.0/graphics-overhaul-clone-armor-white-phase-ii-1.0.zip",
+      "sha256": "8ec79f6f547c131c722eb82b13d00d7c70be4f4b401a3614330b008a6a68a0b6",
+      "size": 75943913,
+      "min_game_version": "0.6.1",
+      "released": "2026-12-16T07:38:16Z",
+      "discord": "",
+      "submitted_by": "Shock57",
+      "issue": 3,
+      "downloads": 0,
+      "approved": false
     }
   ]
 }
