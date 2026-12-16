@@ -29,10 +29,20 @@ def allowed_host(host):
     return host == "github.com" or host.endswith(".githubusercontent.com")
 
 
+# (ups1, 2026-12-16) where github.com itself sends a download: a picture pasted into an issue
+# (github.com/user-attachments/assets/...) is served from GitHub's own S3 bucket, github-production-user-asset-<id>
+# .s3.amazonaws.com, so every pasted picture was refused. Only allowed as a redirect from github.com, never as a link.
+GITHUB_STORAGE_RE = re.compile(r"^github-production-(user|release|repository-file)-asset-[0-9a-f]+\.s3\.amazonaws\.com$")
+
+
+def allowed_redirect_host(host):
+    return allowed_host(host) or bool(GITHUB_STORAGE_RE.match((host or "").lower()))
+
+
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         u = urllib.parse.urlparse(newurl)
-        if u.scheme != "https" or not allowed_host(u.hostname):
+        if u.scheme != "https" or not allowed_redirect_host(u.hostname):
             raise urllib.error.URLError("sent somewhere that isn't GitHub: %s" % u.hostname)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
