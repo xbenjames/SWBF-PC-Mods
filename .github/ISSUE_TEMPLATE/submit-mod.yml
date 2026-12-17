@@ -7,7 +7,8 @@ body:
     attributes:
       value: |
         Fill this in and drag your files into the **Files** box. A bot checks your zip within a minute or two and
-        replies below. Once a maintainer approves it, your mod appears in every player's **Mods > Browse** tab.
+        replies below. If the checks pass, your mod appears in every player's **Mods > Browse** tab straight away.
+        The team may later give it the **✓ Approved** tag.
 
         Updating a mod you already released? Fill this in again with the **same Mod id** and a higher version.
   - type: input
