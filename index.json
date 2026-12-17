@@ -20,7 +20,7 @@
       "min_game_version": "0.5.4",
       "released": "2026-12-12T20:45:00Z",
       "discord": "",
-      "downloads": 189,
+      "downloads": 198,
       "approved": true,
       "submitted_by": "xbenjames"
     },
@@ -43,7 +43,7 @@
       "min_game_version": "0.5.4",
       "released": "2026-12-13T17:00:00Z",
       "discord": "",
-      "downloads": 274,
+      "downloads": 290,
       "approved": true,
       "submitted_by": "xbenjames"
     },
@@ -71,7 +71,7 @@
       "discord": "",
       "submitted_by": "Shock57",
       "issue": 3,
-      "downloads": 27,
+      "downloads": 54,
       "approved": false
     },
     {
@@ -95,7 +95,7 @@
       "discord": "https://discord.com/channels/1578557948106514553/1582676343789846598",
       "submitted_by": "firestar300",
       "issue": 5,
-      "downloads": 18,
+      "downloads": 38,
       "approved": false
     }
   ]
