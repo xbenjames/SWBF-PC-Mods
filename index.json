@@ -72,7 +72,7 @@
       "submitted_by": "Shock57",
       "issue": 3,
       "downloads": 73,
-      "approved": false
+      "approved": true
     },
     {
       "id": "vulture-droid-walker",
@@ -96,7 +96,7 @@
       "submitted_by": "firestar300",
       "issue": 5,
       "downloads": 52,
-      "approved": false
+      "approved": true
     }
   ]
 }

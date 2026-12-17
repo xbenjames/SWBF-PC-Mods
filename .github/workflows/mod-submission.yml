@@ -1,44 +1,16 @@
-# The mod submission bot (mod1, 2026-12-12). "Submit a mod" issues: checked when opened or edited; published when a
-# maintainer adds the "approved" label (only people with triage or write access can). See .github/scripts/mod_submission.py.
+# The mod submission bot (mod1, 2026-12-12; apt1, 2026-12-17). "Submit a mod" issues: checked when opened or edited and,
+# if the checks pass, published straight away (Kade: "People should be able to post mods regardless"). The "approved"
+# label (only people with triage or write access can add it) gives the mod the ✓ Approved tag; taking it off takes the
+# tag away. See .github/scripts/mod_submission.py.
 # Issue text is never put in a shell command: the script reads it from the event file.
 name: Mod submissions
 on:
   issues:
-    types: [opened, edited, labeled]
+    types: [opened, edited, labeled, unlabeled]
 permissions: {}
 jobs:
-  check:
+  submit:
     if: (github.event.action == 'opened' || github.event.action == 'edited') && contains(github.event.issue.body, '### Mod id')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: write
-    concurrency:
-      group: mod-check-${{ github.event.issue.number }}
-      cancel-in-progress: true
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Check the submission
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE: ${{ github.event.issue.number }}
-        run: |
-          gh label create "ready for review" --color 0E8A16 --repo "$GITHUB_REPOSITORY" --force >/dev/null 2>&1 || true
-          gh label create "needs changes" --color D93F0B --repo "$GITHUB_REPOSITORY" --force >/dev/null 2>&1 || true
-          gh label create "approved" --color 1D76DB --repo "$GITHUB_REPOSITORY" --force >/dev/null 2>&1 || true
-          gh label create "mod submission" --color C5DEF5 --repo "$GITHUB_REPOSITORY" --force >/dev/null 2>&1 || true
-          gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "mod submission" || true
-          if python3 .github/scripts/mod_submission.py check --out "$RUNNER_TEMP/reply.md"; then
-            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "ready for review" --remove-label "needs changes" || true
-          else
-            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "needs changes" --remove-label "ready for review" || true
-          fi
-          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
-
-  publish:
-    if: github.event.action == 'labeled' && github.event.label.name == 'approved' && contains(github.event.issue.body, '### Mod id')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -48,23 +20,80 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-      - name: Publish the mod
+      - name: Check and publish the submission
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
+          gh label create "ready for review" --color 0E8A16 --repo "$GITHUB_REPOSITORY" --force >/dev/null 2>&1 || true
+          gh label create "needs changes" --color D93F0B --repo "$GITHUB_REPOSITORY" --force >/dev/null 2>&1 || true
+          gh label create "approved" --color 1D76DB --repo "$GITHUB_REPOSITORY" --force >/dev/null 2>&1 || true
+          gh label create "published" --color 5319E7 --repo "$GITHUB_REPOSITORY" --force >/dev/null 2>&1 || true
+          gh label create "mod submission" --color C5DEF5 --repo "$GITHUB_REPOSITORY" --force >/dev/null 2>&1 || true
+          gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "mod submission" || true
           git pull --ff-only origin "$BRANCH"
-          if python3 .github/scripts/mod_submission.py publish --branch "$BRANCH" --out "$RUNNER_TEMP/reply.md"; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add index.json images
-            git commit -F "$RUNNER_TEMP/reply.md.msg"
-            git push origin "HEAD:$BRANCH"
-            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
-            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason completed
-          else
-            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "needs changes" --remove-label "approved" || true
-            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
-            exit 1
-          fi
+          rc=0
+          python3 .github/scripts/mod_submission.py submit --branch "$BRANCH" --out "$RUNNER_TEMP/reply.md" || rc=$?
+          case "$rc" in
+            0)
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add index.json images
+              git commit -F "$RUNNER_TEMP/reply.md.msg"
+              git push origin "HEAD:$BRANCH"
+              gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "published" --remove-label "needs changes" --remove-label "ready for review" || true
+              gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
+              gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason completed ;;
+            1)
+              gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "needs changes" --remove-label "ready for review" || true
+              gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md" ;;
+            2)
+              gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "ready for review" --remove-label "needs changes" || true
+              gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md" ;;
+            3) echo "Already published at this version: nothing to do." ;;
+            *) exit "$rc" ;;
+          esac
+
+  approve:
+    if: (github.event.action == 'labeled' || github.event.action == 'unlabeled') && github.event.label.name == 'approved' && contains(github.event.issue.body, '### Mod id')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    concurrency:
+      group: mod-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set the Approved tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          git pull --ff-only origin "$BRANCH"
+          cmd=approve
+          if [ "$ACTION" = "unlabeled" ]; then cmd=unapprove; fi
+          rc=0
+          python3 .github/scripts/mod_submission.py "$cmd" --branch "$BRANCH" --out "$RUNNER_TEMP/reply.md" || rc=$?
+          case "$rc" in
+            0)
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add index.json images
+              git commit -F "$RUNNER_TEMP/reply.md.msg"
+              git push origin "HEAD:$BRANCH"
+              if [ -s "$RUNNER_TEMP/reply.md" ]; then
+                gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "published" --remove-label "needs changes" --remove-label "ready for review" || true
+                gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
+                gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason completed || true
+              fi ;;
+            1)
+              gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "needs changes" --remove-label "approved" || true
+              gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
+              exit 1 ;;
+            3) echo "Nothing to change." ;;
+            *) exit "$rc" ;;
+          esac

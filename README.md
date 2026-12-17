@@ -106,9 +106,12 @@ Pictures are what make people click. Send **1 to 4** of them:
 4. Click **Create**.
 
 A bot checks your zip within a couple of minutes and replies on your submission. If something needs fixing it says
-what; edit your submission (… menu > Edit) and it checks again. When it says **Looks good**, a maintainer has a look
-and approves it, and the bot publishes it: your mod is then in every player's **Mods > Browse** tab. You need a free
-GitHub account; you don't need git or anything else.
+what; edit your submission (… menu > Edit) and it checks again. When the checks pass, the bot publishes it straight
+away: your mod is then in every player's **Mods > Browse** tab. You don't have to wait for anyone. Later, the
+Battlefront III PC team may have a look and give it the **✓ Approved** tag. You need a free GitHub account; you don't
+need git or anything else.
+
+An update to a mod someone else submitted waits for a maintainer before it's listed, so nobody can take over your mod.
 
 ### Or post it on Discord
 
@@ -125,4 +128,5 @@ updating keeps their on/off choice and order.
 - Your own work, or work you have permission to share. Credit others in your description.
 - No programs, scripts, or anything that touches files outside the game's Addon folder.
 - Nothing that cheats in online play against people who don't have the mod.
-- Mods are made by the community and aren't checked by the PC team. Mods that break these rules are removed.
+- Mods are made by the community. Only mods marked **✓ Approved** have been checked by the PC team. Mods that break
+  these rules are removed.

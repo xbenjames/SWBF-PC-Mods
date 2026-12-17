@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """The mod submission bot (mod1, 2026-12-12), run by .github/workflows/mod-submission.yml on "Submit a mod" issues.
 
-  check    reads the issue (GITHUB_EVENT_PATH), downloads the zip and pictures, checks them as the game's manager does,
-           writes a reply (--out). Exit 0 = ready for a maintainer, 1 = something to fix.
-  publish  the same checks, then (maintainer added the "approved" label): the zip becomes a release asset of this repo,
-           the pictures go in images/<id>/, the entry goes in index.json. The workflow commits and pushes.
+  submit     (issue opened or edited) reads the issue (GITHUB_EVENT_PATH), downloads the zip and pictures, checks them as
+             the game's manager does and, if they pass, publishes it: the zip becomes a release asset of this repo, the
+             pictures go in images/<id>/, the entry goes in index.json. The workflow commits and pushes. (apt1)
+  approve    (maintainer added the "approved" label) gives the listed mod the Approved tag (publishes it first if it
+             was waiting for a maintainer).
+  unapprove  (label taken off) takes the Approved tag away.
+  check      the checks only, for testing by hand.
 
 The issue's text is someone else's: it is only parsed here, never run or put on a command line through a shell.
 Downloads are only from GitHub (github.com, *.githubusercontent.com), with size limits.
@@ -259,10 +262,23 @@ def reply(problems, notes, ready_text):
     return "\n".join(lines)
 
 
+def has_label(event, name):
+    return any(l.get("name") == name for l in (event["issue"].get("labels") or []))
+
+
+def listed_from_this_issue(event, index_path):
+    """the index entry this issue already published at the version it asks for (None if not)"""
+    form = parse_form(event["issue"].get("body") or "")
+    old = next((m for m in load_index(index_path)["mods"] if str(m.get("id", "")).lower() == form["id"]), None)
+    if old and old.get("issue") == event["issue"]["number"] and str(old.get("version", "")) == form["version"]:
+        return old
+    return None
+
+
 def cmd_check(a, event):
+    """only checks (no publishing): for testing a submission by hand"""
     problems, notes, *_ = evaluate(event, a.index)
-    text = reply(problems, notes, "✅ **Looks good.** A maintainer will check it and add the `approved` label to publish it.")
-    open(a.out, "w", encoding="utf-8").write(text)
+    open(a.out, "w", encoding="utf-8").write(reply(problems, notes, "✅ **Looks good.**"))
     return 1 if problems else 0
 
 
@@ -270,11 +286,73 @@ def gh(*args):
     subprocess.run(["gh", *args], check=True)
 
 
-def cmd_publish(a, event):
+# (apt1, 2026-12-17) Kade: "I shouldn't need to approve mods for them to be seen, me approves then should just give it a
+# approved tag. People should be able to post mods regardless." So a submission that passes the checks is published at
+# once (cmd_submit); the maintainer's `approved` label now only gives the mod the ✓ Approved tag (cmd_approve) and taking
+# the label off takes the tag away (cmd_unapprove). One exception stays: an update to a mod someone else submitted waits
+# for a maintainer, so nobody can take over another person's mod by sending a higher version.
+# Exit codes for the workflow: 0 published/changed (commit + push), 1 something to fix, 2 waits for a maintainer,
+# 3 nothing to do.
+def cmd_submit(a, event):
+    if listed_from_this_issue(event, a.index):
+        return 3            # an edit to a submission that's already published at this version
     problems, notes, form, data, pictures, info, submitter = evaluate(event, a.index)
     if problems:
         open(a.out, "w", encoding="utf-8").write(reply(problems, notes, ""))
         return 1
+    old = next((m for m in load_index(a.index)["mods"] if str(m.get("id", "")).lower() == form["id"]), None)
+    prev = (old or {}).get("submitted_by", "")
+    if prev and prev.lower() != submitter.lower() and submitter.lower() not in AUTO_APPROVED and not has_label(event, "approved"):
+        open(a.out, "w", encoding="utf-8").write(reply([], notes,
+            "✅ **Looks good**, but `%s` was first submitted by @%s, so a maintainer has to OK this update before it's "
+            "listed. (Maintainer: add the `approved` label to publish it.)" % (form["id"], prev)))
+        return 2
+    return publish(a, event, form, data, pictures, info, submitter, notes, has_label(event, "approved"))
+
+
+def set_approved(a, event, value):
+    """sets the Approved tag on the mod this issue submitted (by mod id, if it's listed at this version or newer);
+    None if it isn't listed yet, False if the tag was already so"""
+    form = parse_form(event["issue"].get("body") or "")
+    idx = load_index(a.index)
+    entry = next((m for m in idx["mods"] if str(m.get("id", "")).lower() == form["id"]), None)
+    if not entry or version_key(str(entry.get("version", ""))) < version_key(form["version"]):
+        return None
+    if bool(entry.get("approved")) == value:
+        return False
+    entry["approved"] = value
+    with open(a.index, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(idx, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    open(a.out + ".msg", "w", encoding="utf-8").write("%s %s (#%d)" % ("Approve" if value else "Unapprove", entry["id"], event["issue"]["number"]))
+    return entry
+
+
+def cmd_approve(a, event):
+    e = set_approved(a, event, True)
+    if e:
+        open(a.out, "w", encoding="utf-8").write(reply([], [], "✓ **Approved.** %s now has the **✓ Approved** tag in **Mods > Browse**." % e["name"]))
+        return 0
+    if e is False:
+        return 3
+    # not listed yet (it was waiting for a maintainer, or it failed before): publish it now, approved
+    problems, notes, form, data, pictures, info, submitter = evaluate(event, a.index)
+    if problems:
+        open(a.out, "w", encoding="utf-8").write(reply(problems, notes, ""))
+        return 1
+    return publish(a, event, form, data, pictures, info, submitter, notes, True)
+
+
+def cmd_unapprove(a, event):
+    return 0 if set_approved(a, event, False) else 3
+
+
+def cmd_publish(a, event):
+    """the old command (publish with the Approved tag); kept so a run by hand still works"""
+    return cmd_approve(a, event)
+
+
+def publish(a, event, form, data, pictures, info, submitter, notes, approved):
     repo = os.environ["GITHUB_REPOSITORY"]
     branch = a.branch
     tag = "%s-v%s" % (form["id"], form["version"])
@@ -315,20 +393,22 @@ def cmd_publish(a, event):
     old = next((m for m in idx["mods"] if str(m.get("id", "")).lower() == entry["id"]), None)
     # (mb2) an update keeps its download count and its Approved mark; Kade's own are approved
     entry["downloads"] = int((old or {}).get("downloads", 0) or 0)
-    entry["approved"] = bool((old or {}).get("approved")) or submitter.lower() in AUTO_APPROVED
+    entry["approved"] = approved or bool((old or {}).get("approved")) or submitter.lower() in AUTO_APPROVED
     idx["mods"] = [m for m in idx["mods"] if str(m.get("id", "")).lower() != entry["id"]] + [entry]
     with open(a.index, "w", encoding="utf-8", newline="\n") as f:
         json.dump(idx, f, indent=2, ensure_ascii=False)
         f.write("\n")
     open(a.out, "w", encoding="utf-8").write(reply([], notes, "🎉 **Published.** %s %s is now in the mod list: players see it under **Mods > Browse** "
-                                                         "(press Refresh if the manager is open)." % (form["name"], form["version"])))
+                                                         "(press Refresh if the manager is open).%s" % (form["name"], form["version"],
+                                                         " It has the **✓ Approved** tag." if entry["approved"] else
+                                                         " A maintainer may also give it the **✓ Approved** tag after a look.")))
     open(a.out + ".msg", "w", encoding="utf-8").write("Add %s %s (#%d)" % (form["id"], form["version"], event["issue"]["number"]))
     return 0
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["check", "publish"])
+    ap.add_argument("command", choices=["check", "submit", "approve", "unapprove", "publish"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--index", default="index.json")
     ap.add_argument("--branch", default="main")
@@ -337,7 +417,7 @@ def main():
     a = ap.parse_args()
     with open(a.event, encoding="utf-8") as f:
         event = json.load(f)
-    return cmd_check(a, event) if a.command == "check" else cmd_publish(a, event)
+    return {"check": cmd_check, "submit": cmd_submit, "approve": cmd_approve, "unapprove": cmd_unapprove, "publish": cmd_publish}[a.command](a, event)
 
 
 if __name__ == "__main__":
