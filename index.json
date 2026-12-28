@@ -97,6 +97,33 @@
       "issue": 8,
       "downloads": 558,
       "approved": true
+    },
+    {
+      "id": "shock57-republic-shinies",
+      "name": "Graphics Overhaul - Republic Clone Armor [Shinies]",
+      "author": "Shock57",
+      "version": "1.1.0",
+      "summary": "Optional campaign appearance featuring battle-worn white Phase II clone armor. Requires Republic Clone Armor.",
+      "description": "## Graphics Overhaul - Republic Clone Armor [Shinies]\n\nAn optional campaign appearance for players who prefer traditional white Phase II clone armor over the original mixed legion assignments.",
+      "tags": [
+        "Skins"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/shock57-republic-shinies/1.1.0-1.png",
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/shock57-republic-shinies/1.1.0-2.png",
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/shock57-republic-shinies/1.1.0-3.png",
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/shock57-republic-shinies/1.1.0-4.png"
+      ],
+      "download": "https://github.com/xbenjames/SWBF-PC-Mods/releases/download/shock57-republic-shinies-v1.1.0/shock57-republic-shinies-1.1.0.zip",
+      "sha256": "70957b8edadd8b07a171bfbf02d13b795116c05563fdd4b187e3eeb6c166bae3",
+      "size": 204484,
+      "min_game_version": "0.8.0",
+      "released": "2026-12-28T07:12:37Z",
+      "discord": "https://discord.com/channels/1578557948106514553/1582664439155396738",
+      "submitted_by": "Shock57",
+      "issue": 9,
+      "downloads": 0,
+      "approved": false
     }
   ]
 }
