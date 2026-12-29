@@ -124,6 +124,32 @@
       "issue": 9,
       "downloads": 30,
       "approved": false
+    },
+    {
+      "id": "delta-squad",
+      "name": "Delta Squad",
+      "author": "KadeFett",
+      "version": "1.4",
+      "summary": "Play as Boss, Sev, Scorch and Fixer against endless waves of battle droids. Needs your own copy of Star Wars Republic Commando.",
+      "description": "Adds SURVIVAL - DELTA SQUAD to PLAY > ARCADE MODE > FREEPLAY: hold out as Delta Squad against wave after wave of battle droids.\n\n**You need your own copy of Star Wars Republic Commando on this PC, and Battlefront III 0.8.1 or newer.** When you click Install, the manager asks for your Republic Commando folder and makes the squad, their guns, sounds, music and visor from it, in about a minute. Nothing in that folder is changed, and none of that game's files are in the download.\n\nWhat you get:\n- Boss, Sev, Scorch and Fixer in their own armour. F1 to F4 switch between them (d-pad up on a controller).\n- The DC-17m as a rifle, sniper and anti-armour launcher, the DC-15s sidearm, thermal detonators and mines.\n- The visor HUD with your squad's health, your shield and your grenades.\n- Revives: hold E (X on a controller) next to a fallen squad mate. If you go down, your squad comes for you.\n- Press the mouse wheel in first person to aim down the sights. V changes between first and third person.\n\nUntick it under Mods > Installed and the game is as it was.\n\nThis is a free fan-made mod, not made or endorsed by Lucasfilm or Disney.",
+      "tags": [
+        "Gameplay"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/delta-squad/1.4-1.jpg",
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/delta-squad/1.4-2.jpg",
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/delta-squad/1.4-3.jpg"
+      ],
+      "download": "https://github.com/xbenjames/SWBF-PC-Mods/releases/download/delta-squad-v1.4/delta-squad-1.4.zip",
+      "sha256": "e34a181e4e44ee8b5e52ebe865dcc5f4a1d43cec98c00d8a6346406650086c2d",
+      "size": 2198162,
+      "min_game_version": "0.8.1",
+      "released": "2026-12-29T02:04:43Z",
+      "discord": "",
+      "submitted_by": "xbenjames",
+      "issue": 10,
+      "downloads": 0,
+      "approved": true
     }
   ]
 }
