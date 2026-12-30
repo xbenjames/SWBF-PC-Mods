@@ -150,6 +150,30 @@
       "issue": 10,
       "downloads": 134,
       "approved": true
+    },
+    {
+      "id": "bf2skytrooper",
+      "name": "BF2 Skytrooper texture",
+      "author": "Knightmare",
+      "version": "1.0",
+      "summary": "Replaces the Skytroopers textures with a BF2 Clone Jet Trooper recolor.",
+      "description": "Changes the white skin for the Skytrooper to an alternate BF2 inspired color.",
+      "tags": [
+        "Skins"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/bf2skytrooper/1.0-1.png"
+      ],
+      "download": "https://github.com/xbenjames/SWBF-PC-Mods/releases/download/bf2skytrooper-v1.0/bf2skytrooper-1.0.zip",
+      "sha256": "a65a606df3ed5f4d6e43b42c7241f91cf36f2d653f2506fa7d24a08e0e17936e",
+      "size": 987868,
+      "min_game_version": "0.6.1",
+      "released": "2026-12-30T22:32:25Z",
+      "discord": "https://discord.com/channels/1578557948106514553/1587959771305218298",
+      "submitted_by": "corrosionUC",
+      "issue": 11,
+      "downloads": 0,
+      "approved": false
     }
   ]
 }
