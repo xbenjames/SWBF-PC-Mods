@@ -174,6 +174,32 @@
       "issue": 11,
       "downloads": 42,
       "approved": false
+    },
+    {
+      "id": "battlefront-3-suite",
+      "name": "Battlefront 3 Suite",
+      "author": "Jokertom",
+      "version": "0.1.2",
+      "summary": "Paint your own clone legions, change textures and models and add voices, then play with them.",
+      "description": "The Battlefront 3 Suite is a program for making things for the game. Install it here, then press Open on its card under Mods > Installed. It finds your game by itself.\n\nWhat you can do with it:\n- Paint a clone legion of your own: fill, brush, stripes, shapes, letters, visors and armour that shines, glows or gathers snow. Save it and pick it in the game under OPTIONS > GAME > REPUBLIC LEGION.\n- Paint any trooper, hero, vehicle or prop, reshape a model or bring in your own.\n- Give heroes, units and whole sides your own voices.\n- Make a folder to send, so your friends can use what you made.\n\nNot in the game yet: pieces from the Suite's Parts tab (armour pieces, heads, robes, beards). They stay in the Suite, and the game shows the paint and shapes.\n\nYour work is kept in the Suite folder beside GameData, so an update of the Suite never touches it. The Suite changes nothing in the game by itself. Take everything out, in its Tools > Battlefront III window, removes what it put into the game.\n\nMade by Jokertom of the Star Wars Battlefront 3 Reborn team. Needs Battlefront III 0.8.2 or newer.\n\nThis is a free fan-made mod, not made or endorsed by Lucasfilm or Disney.",
+      "tags": [
+        "Skins",
+        "Other"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/battlefront-3-suite/1.jpg",
+        "https://raw.githubusercontent.com/xbenjames/SWBF-PC-Mods/main/images/battlefront-3-suite/2.jpg"
+      ],
+      "download": "https://github.com/xbenjames/SWBF-PC-Mods/releases/download/battlefront-3-suite-v0.1.2/battlefront-3-suite-0.1.2.zip",
+      "sha256": "b63bb78dd37cf93f79b9c489e6dc18f0564f67765a5c547ffd2ccb53aaeb8336",
+      "size": 9185222,
+      "min_game_version": "0.8.2",
+      "released": "2026-12-31T23:58:34Z",
+      "discord": "",
+      "downloads": 0,
+      "approved": true,
+      "program": "bf3suite.exe",
+      "submitted_by": "xbenjames"
     }
   ]
 }
