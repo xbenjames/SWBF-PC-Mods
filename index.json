@@ -20,7 +20,7 @@
       "min_game_version": "0.5.4",
       "released": "2026-12-12T20:45:00Z",
       "discord": "",
-      "downloads": 709,
+      "downloads": 734,
       "approved": true,
       "submitted_by": "xbenjames"
     },
@@ -43,7 +43,7 @@
       "min_game_version": "0.5.4",
       "released": "2026-12-13T17:00:00Z",
       "discord": "",
-      "downloads": 1261,
+      "downloads": 1310,
       "approved": true,
       "submitted_by": "xbenjames"
     },
@@ -68,7 +68,7 @@
       "discord": "https://discord.com/channels/1578557948106514553/1582676343789846598",
       "submitted_by": "firestar300",
       "issue": 7,
-      "downloads": 536,
+      "downloads": 551,
       "approved": true
     },
     {
@@ -95,7 +95,7 @@
       "discord": "https://discord.com/channels/1578557948106514553/1582664439155396738",
       "submitted_by": "Shock57",
       "issue": 8,
-      "downloads": 939,
+      "downloads": 984,
       "approved": true
     },
     {
@@ -122,7 +122,7 @@
       "discord": "https://discord.com/channels/1578557948106514553/1582664439155396738",
       "submitted_by": "Shock57",
       "issue": 9,
-      "downloads": 141,
+      "downloads": 159,
       "approved": false
     },
     {
@@ -148,7 +148,7 @@
       "discord": "",
       "submitted_by": "xbenjames",
       "issue": 10,
-      "downloads": 192,
+      "downloads": 220,
       "approved": true
     },
     {
@@ -172,7 +172,7 @@
       "discord": "https://discord.com/channels/1578557948106514553/1587959771305218298",
       "submitted_by": "corrosionUC",
       "issue": 11,
-      "downloads": 42,
+      "downloads": 58,
       "approved": false
     },
     {
@@ -196,7 +196,7 @@
       "min_game_version": "0.8.2",
       "released": "2026-12-31T23:58:34Z",
       "discord": "",
-      "downloads": 0,
+      "downloads": 17,
       "approved": true,
       "program": "bf3suite.exe",
       "submitted_by": "xbenjames"
